@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In | Helpdesk System</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="login-wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="login-left">
+        <div class="brand">
+            <!-- <img src="{% static 'images/user-icon.svg' %}" alt=""> -->
+            <h1>Helpdesk System</h1>
+        </div>
+
+        <h1>Manage Complaints<br>Smartly & Efficiently</h1>
+
+        <p>
+            Track, assign and resolve complaints easily.<br>
+            Built for modern helpdesk operations.
+        </p>
+
+        <img class="hero-img" src="{% static 'images/helpdesk-illustration.png' %}" alt="">
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="login-right">
+        <div class="login-card">
+
+            <h2>Sign In</h2>
+
+            <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <span class="icon">👤</span>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="icon">🔒</span>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                <button class="login-btn">Sign In</button>
+            </form>
+
+            <div class="login-footer">
+                Don’t have an account?
+                <a href="{% url 'register' %}">Register</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

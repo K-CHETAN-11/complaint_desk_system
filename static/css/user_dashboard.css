@@ -1,0 +1,101 @@
+/* ================================
+   USER DASHBOARD STYLES
+================================ */
+
+/* View Button */
+.btn-view {
+    padding: 6px 12px;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-view:hover {
+    background-color: #2980b9;
+}
+
+/* Table Styling */
+.complaints-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.complaints-table th,
+.complaints-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.complaints-table th {
+    background-color: #2c3e50;
+    color: white;
+}
+
+.complaints-table tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Modal Background */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Modal Box */
+.modal-content {
+    background-color: #fff;
+    width: 50%;
+    margin: 8% auto;
+    padding: 25px;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Close Button */
+.close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Status Badges */
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: white;
+}
+
+.badge-pending {
+    background-color: #e74c3c;
+}
+
+.badge-progress {
+    background-color: #f39c12;
+}
+
+.badge-resolved {
+    background-color: #27ae60;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

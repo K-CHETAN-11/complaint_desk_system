@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}My Complaints{% endblock %}
+{% block page_title %}My Complaints{% endblock %}
+
+{% block content %}
+
+<button onclick="document.getElementById('modal').style.display='block'">
+    + Submit Complaint
+</button>
+
+<table class="table">
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Created</th>
+    </tr>
+
+    {% for c in complaints %}
+    <tr>
+        <td>{{ c.title }}</td>
+        <td>{{ c.category }}</td>
+        <td>{{ c.status }}</td>
+        <td>{{ c.created_at }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No complaints yet</td></tr>
+    {% endfor %}
+</table>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <form method="post">
+        {% csrf_token %}
+        <input name="title" placeholder="Title" required>
+        <select name="category">
+            <option value="hardware">Hardware</option>
+            <option value="software">Software</option>
+            <option value="network">Network</option>
+            <option value="other">Other</option>
+        </select>
+        <textarea name="description" placeholder="Description"></textarea>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+{% endblock %}

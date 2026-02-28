@@ -1,0 +1,117 @@
+/* ================================
+   STAFF DASHBOARD FINAL VERSION
+================================ */
+
+/* Page Background */
+body {
+    background-color: #e9ecef;   /* same light grey like screenshot */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* White Card Container */
+.table-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    margin: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+
+/* Table */
+.complaints-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+/* Table Header */
+.complaints-table th {
+    background-color: #3f566b;
+    color: white;
+    padding: 18px;
+    text-align: center;
+    font-weight: 600;
+}
+
+
+/* Table Cells */
+.complaints-table td {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #e5e5e5;
+    color: #1f2d3d;
+}
+
+
+/* Row Hover */
+.complaints-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+
+/* Buttons */
+.btn-update,
+.btn-view {
+    padding: 8px 18px;
+    background-color: #3d8dc9;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.btn-update:hover,
+.btn-view:hover {
+    background-color: #2f78ad;
+}
+
+.btn-view {
+    margin-left: 8px;
+}
+
+
+/* Status Badges */
+.badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+}
+
+.badge-pending {
+    background-color: #e74c3c;
+}
+
+.badge-progress {
+    background-color: #f39c12;
+}
+
+.badge-resolved {
+    background-color: #27ae60;
+}
+
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-box {
+    background-color: #fff;
+    width: 40%;
+    margin: 8% auto;
+    padding: 30px;
+    border-radius: 12px;
+}

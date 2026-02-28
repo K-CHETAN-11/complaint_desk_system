@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Helpdesk System</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="login-wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="login-left">
+        <div class="brand">
+            <!-- <img src="{% static 'images/user-icon.svg' %}" alt=""> -->
+            <h1>Helpdesk System</h1>
+        </div>
+
+        <h1>Create Your Account</h1>
+
+        <p>
+            Join the platform and manage complaints<br>
+            efficiently and professionally.
+        </p>
+
+        <img class="hero-img" src="{% static 'images/register-illustration.png' %}" alt="">
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="login-right">
+        <div class="login-card">
+
+            <h2>Register</h2>
+
+            {% if error %}
+                <p style="color:red; text-align:center;">{{ error }}</p>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <span class="icon">👤</span>
+                    <input type="text" name="full_name" placeholder="Full Name" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="icon">👤</span>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="icon">✉️</span>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="icon">🔒</span>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                <div class="input-group">
+                    <span class="icon">🔒</span>
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="login-footer">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign In</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ✅ SUCCESS POPUP -->
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'success' %}
+            <div id="successPopup" class="success-popup">
+                <div class="popup-card">
+                    <div class="checkmark">✔</div>
+                    <h3>Registration Successful!</h3>
+                    <p>Your account has been created.</p>
+                </div>
+            </div>
+
+            <script>
+                setTimeout(function() {
+                    window.location.href = "{% url 'login' %}";
+                }, 2500);
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+</body>
+</html>

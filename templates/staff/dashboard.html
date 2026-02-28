@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Staff Dashboard{% endblock %}
+{% block page_title %}My Assigned Complaints{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/staff.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="main-content">
+
+    <div class="dashboard-header">
+        <h2>My Assigned Complaints</h2>
+        <p>Welcome {{ request.user.username }}</p>
+    </div>
+
+</div>
+{% endblock %}

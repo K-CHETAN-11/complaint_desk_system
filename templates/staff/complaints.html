@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Assigned Complaints{% endblock %}
+{% block page_title %}My Assigned Complaints{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/staff.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="main-content">
+
+<div class="table-card">
+
+<table class="complaints-table">
+
+    <tr>
+        <th>Title</th>
+        <th>User</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for c in complaints %}
+    <tr>
+        <td>{{ c.title }}</td>
+        <td>{{ c.user.username }}</td>
+
+        <td>
+            {% if c.status == "pending" %}
+                <span class="badge badge-pending">Pending</span>
+            {% elif c.status == "in_progress" %}
+                <span class="badge badge-progress">In Progress</span>
+            {% elif c.status == "resolved" %}
+                <span class="badge badge-resolved">Resolved</span>
+            {% endif %}
+        </td>
+
+        <td>
+            <!-- Update Button -->
+            <button class="btn-update"
+                    onclick="openModal('{{ c.id }}')">
+                Update
+            </button>
+
+            <!-- View Button -->
+            <button class="btn-view"
+                onclick="openViewModal(
+                    '{{ c.title|escapejs }}',
+                    '{{ c.description|escapejs }}',
+                    '{{ c.user.username|escapejs }}',
+                    '{{ c.status|escapejs }}'
+                )">
+                View
+            </button>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No assigned complaints</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+
+</div>
+
+<!-- STATUS UPDATE MODAL -->
+<div id="statusModal" class="modal">
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="complaint_id" id="complaint_id">
+        <select name="status">
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+        </select>
+        <button type="submit">Update</button>
+    </form>
+</div>
+
+<!-- VIEW MODAL -->
+<div id="viewModal" class="modal">
+    <div class="modal-box">
+        <h3 id="viewTitle"></h3>
+
+        <p><strong>Description:</strong></p>
+        <p id="viewDescription"></p>
+
+        <p><strong>User:</strong> <span id="viewUser"></span></p>
+        <p><strong>Status:</strong> <span id="viewStatus"></span></p>
+
+        <br>
+        <button class="btn-update" onclick="closeViewModal()">Close</button>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+
+function openModal(id){
+    document.getElementById("complaint_id").value = id;
+    document.getElementById("statusModal").style.display = "block";
+}
+
+function openViewModal(title, description, user, status){
+    document.getElementById("viewTitle").innerText = title;
+    document.getElementById("viewDescription").innerText = description;
+    document.getElementById("viewUser").innerText = user;
+    document.getElementById("viewStatus").innerText = status;
+
+    document.getElementById("viewModal").style.display = "block";
+}
+
+function closeViewModal(){
+    document.getElementById("viewModal").style.display = "none";
+}
+
+</script>
+{% endblock %}
